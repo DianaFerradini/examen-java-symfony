@@ -3,7 +3,6 @@
 namespace App\DataFixtures;
 
 use App\Entity\Client;
-use App\Repository\ClientRepository;
 use App\Service\ReferenceService;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
