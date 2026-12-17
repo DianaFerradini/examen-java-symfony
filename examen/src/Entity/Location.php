@@ -35,7 +35,7 @@ class Location
     #[ORM\Column(enumType: StatutLocation::class)]
     private ?StatutLocation $statut = null;
 
-    #[ORM\Column(length: 10)]
+    #[ORM\Column(length: 10, nullable: true)]
     private ?string $reference = null;
 
     public function getId(): ?int
