@@ -5,9 +5,14 @@ namespace App\Dto;
 use App\Enum\Materiel;
 
 final readonly class MaterielListDto {
-    public function __construct(){
-        Materiel::CHAISE;
-        Materiel::BACHE;
-        Materiel::SONO;
-    }
+    public function __construct(
+        string $reference,
+        string $nomClient,
+        string $tel,
+        string $materiel,
+        int $quantite,
+        string $debut,
+        string $fin,
+        string $statut
+    ){}
 }
