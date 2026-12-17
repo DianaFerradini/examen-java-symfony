@@ -27,6 +27,15 @@ class Client
     #[ORM\OneToMany(targetEntity: Location::class, mappedBy: 'client')]
     private Collection $locations;
 
+    #[ORM\Column(length: 20)]
+    private ?string $reference = null;
+
+    #[ORM\Column]
+    private ?\DateTimeImmutable $createAt = null;
+
+    #[ORM\Column]
+    private ?\DateTime $updateAt = null;
+
     public function __construct()
     {
         $this->locations = new ArrayCollection();
@@ -87,6 +96,42 @@ class Client
                 $location->setClient(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getReference(): ?string
+    {
+        return $this->reference;
+    }
+
+    public function setReference(string $reference): static
+    {
+        $this->reference = $reference;
+
+        return $this;
+    }
+
+    public function getCreateAt(): ?\DateTimeImmutable
+    {
+        return $this->createAt;
+    }
+
+    public function setCreateAt(\DateTimeImmutable $createAt): static
+    {
+        $this->createAt = $createAt;
+
+        return $this;
+    }
+
+    public function getUpdateAt(): ?\DateTime
+    {
+        return $this->updateAt;
+    }
+
+    public function setUpdateAt(\DateTime $updateAt): static
+    {
+        $this->updateAt = $updateAt;
 
         return $this;
     }
