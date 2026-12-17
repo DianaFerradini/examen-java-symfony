@@ -5,6 +5,8 @@ namespace App\Entity;
 use App\Enum\Materiel;
 use App\Enum\StatutLocation;
 use App\Repository\LocationRepository;
+use DateTime;
+use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -41,7 +43,10 @@ class Location
     #[ORM\Column]
     private ?\DateTime $updateAt = null;
 
-
+    public function __construct() {
+        $this->createAt = new DateTimeImmutable();
+        $this->updateAt = new DateTime();
+    }
     public function getId(): ?int
     {
         return $this->id;

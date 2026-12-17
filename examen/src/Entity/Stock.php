@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use App\Enum\Materiel;
 use App\Repository\StockRepository;
+use DateTime;
+use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: StockRepository::class)]
@@ -25,6 +27,11 @@ class Stock
 
     #[ORM\Column]
     private ?\DateTime $updateAt = null;
+
+    public function __construct() {
+        $this->createAt = new DateTimeImmutable();
+        $this->updateAt = new DateTime();
+    }
 
     public function getId(): ?int
     {
