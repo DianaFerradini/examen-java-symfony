@@ -35,8 +35,12 @@ class Location
     #[ORM\Column(enumType: StatutLocation::class)]
     private ?StatutLocation $statut = null;
 
-    #[ORM\Column(length: 10, nullable: true)]
-    private ?string $reference = null;
+    #[ORM\Column]
+    private ?\DateTimeImmutable $createAt = null;
+
+    #[ORM\Column]
+    private ?\DateTime $updateAt = null;
+
 
     public function getId(): ?int
     {
@@ -115,14 +119,26 @@ class Location
         return $this;
     }
 
-    public function getReference(): ?string
+    public function getCreateAt(): ?\DateTimeImmutable
     {
-        return $this->reference;
+        return $this->createAt;
     }
 
-    public function setReference(string $reference): static
+    public function setCreateAt(\DateTimeImmutable $createAt): static
     {
-        $this->reference = $reference;
+        $this->createAt = $createAt;
+
+        return $this;
+    }
+
+    public function getUpdateAt(): ?\DateTime
+    {
+        return $this->updateAt;
+    }
+
+    public function setUpdateAt(\DateTime $updateAt): static
+    {
+        $this->updateAt = $updateAt;
 
         return $this;
     }
