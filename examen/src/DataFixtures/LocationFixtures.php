@@ -17,11 +17,11 @@ class LocationFixtures extends Fixture
     {
         $clients = $this->repo->findAll();
         $data = [
-            [Materiel::CHAISE, 10, $clients[0], '2026-01-01', '2026-01-10', StatutLocation::TERMINEE],
-            [Materiel::SONO, 5, $clients[1], '2026-02-01', '2026-02-05', StatutLocation::TERMINEE],
-            [Materiel::BACHE, 1, $clients[2], '2026-03-01', '2026-03-15', StatutLocation::TERMINEE],
-            [Materiel::CHAISE, 20, $clients[3], '2027-04-01', '2027-04-15', StatutLocation::ENATTENTE],
-            [Materiel::SONO, 2, $clients[4], '2026-12-01', '2026-12-10', StatutLocation::ENCOURS]
+            [Materiel::CHAISE, 150, $clients[0], '2027-01-09', '2027-01-10', StatutLocation::ENATTENTE],
+            [Materiel::BACHE, 2, $clients[1], '2027-01-15', '2027-01-18', StatutLocation::ENATTENTE],
+            [Materiel::SONO, 1, $clients[2], '2027-02-01', '2027-02-01', StatutLocation::CONFIRMEE],
+            [Materiel::CHAISE, 80, $clients[3], '2027-01-10', '2027-01-14', StatutLocation::CONFIRMEE],
+            [Materiel::CHAISE, 40, $clients[4], '2026-03-01', '2026-03-04', StatutLocation::RENDUE]
         ];
         foreach ($data as [$materiel, $quantite, $client, $dateDebut, $dateFin, $statut]) {
             $location = (new Location())
